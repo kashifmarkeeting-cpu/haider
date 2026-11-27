@@ -1,0 +1,12 @@
+{
+  "appId": "com.solo.app",
+  "appName": "SOLO",
+  "webDir": "dist",
+  "backgroundColor": "#06020d",
+  "android": { "allowMixedContent": false, "backgroundColor": "#06020d" },
+  "ios": { "backgroundColor": "#06020d", "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "launchAutoHide": false, "backgroundColor": "#06020d", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#06020d", "overlaysWebView": true }
+  }
+}

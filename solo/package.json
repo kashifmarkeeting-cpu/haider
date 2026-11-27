@@ -1,0 +1,31 @@
+{
+  "name": "solo-digital-identity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SOLO — premium interactive portfolio (web + Capacitor mobile app)",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist",
+    "app:icons": "capacitor-assets generate --assetPath resources",
+    "app:add:android": "cap add android",
+    "app:add:ios": "cap add ios",
+    "app:sync": "npm run build && cap sync",
+    "app:open:android": "cap open android",
+    "app:open:ios": "cap open ios",
+    "app:apk": "npm run app:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

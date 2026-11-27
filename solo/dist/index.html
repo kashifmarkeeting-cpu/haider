@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLO — Digital Identity</title>
+<meta name="description" content="SOLO — Digital Creator, Developer, Creative Mind. Exploring the digital world, building creative experiences, and turning ambitious ideas into reality.">
+<meta name="theme-color" content="#07050e">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="SOLO — Digital Identity">
+<meta property="og:description" content="Digital Creator | Developer | Creative Mind">
+<meta property="og:image" content="assets/portrait-800.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+/* Apply saved theme before first paint to avoid a flash. */
+try{var s=JSON.parse(localStorage.getItem("solo.prefs")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme}catch(e){}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <div class="loader__inner">
+    <svg class="logo-mark logo-mark--xl" viewBox="0 0 64 64" aria-hidden="true"><use href="#crown"/></svg>
+    <div class="loader__word" aria-label="SOLO"><span>S</span><span>O</span><span>L</span><span>O</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <p class="loader__log mono" id="loaderLog">INITIALIZING…</p>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="noise" aria-hidden="true"></div>
+<canvas id="bg" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><b></b></div>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crown" viewBox="0 0 64 64"><path d="M8 46 L8 20 L20 31 L32 12 L44 31 L56 20 L56 46 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="54" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" data-sfx="nav" aria-label="SOLO — home">
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#crown"/></svg>
+    <span class="brand__word">SOLO</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#home" data-sfx="nav">Home</a>
+    <a href="#about" data-sfx="nav">About</a>
+    <a href="#projects" data-sfx="nav">Projects</a>
+    <a href="#skills" data-sfx="nav">Skills</a>
+    <a href="#contact" data-sfx="nav">Contact</a>
+  </nav>
+
+  <div class="nav__tools">
+    <button class="icon-btn" id="themeBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="themePanel" aria-label="Open theme settings" data-sfx="open">
+      <span class="swatch" aria-hidden="true"></span>
+    </button>
+    <button class="icon-btn" id="soundBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="soundPanel" aria-label="Open sound settings" data-sfx="open">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="soundWaves" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="fxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fxPanel" aria-label="Open effects and settings" data-sfx="open">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.100a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.1a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3h.1a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.1a1.700 1.700 0 0 0-.3 1.800v.1a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true" inert>
+  <nav aria-label="Mobile">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a>
+    <a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <p class="mono drawer__foot">SOLO — Digital Identity</p>
+</aside>
+
+<!-- Theme panel -->
+<section class="panel glass" id="themePanel" role="dialog" aria-label="Theme settings" aria-hidden="true" inert>
+  <header><h2 class="mono">THEME</h2><button class="panel__x" data-close aria-label="Close theme settings">×</button></header>
+  <div class="themes" role="radiogroup" aria-label="Color theme">
+    <button role="radio" data-theme-pick="purple" aria-checked="true"><i style="--a:#a855f7;--b:#06020d"></i><span>Royal Purple</span></button>
+    <button role="radio" data-theme-pick="blue" aria-checked="false"><i style="--a:#22d3ee;--b:#050b1f"></i><span>Cyber Blue</span></button>
+    <button role="radio" data-theme-pick="red" aria-checked="false"><i style="--a:#ef233c;--b:#080204"></i><span>Cinematic Red</span></button>
+    <button role="radio" data-theme-pick="green" aria-checked="false"><i style="--a:#39ff14;--b:#020703"></i><span>Matrix Green</span></button>
+  </div>
+  <div class="mode" role="radiogroup" aria-label="Theme mode">
+    <button role="radio" data-mode="manual" aria-checked="true">Manual · locked</button>
+    <button role="radio" data-mode="auto" aria-checked="false">Auto · rotate</button>
+  </div>
+  <label class="range-row"><span class="mono">ROTATE EVERY <b id="rotateOut">45</b>s</span>
+    <input type="range" id="rotateRange" min="30" max="60" step="5" value="45"></label>
+  <p class="hint">Only colors and effects change — layout and content never do. Saved on this device.</p>
+</section>
+
+<!-- Sound panel -->
+<section class="panel glass" id="soundPanel" role="dialog" aria-label="Sound settings" aria-hidden="true" inert>
+  <header><h2 class="mono">SOUND</h2><button class="panel__x" data-close aria-label="Close sound settings">×</button></header>
+  <div class="toggle-row"><span><b>Master sound</b></span>
+    <button class="switch" id="masterSwitch" role="switch" aria-checked="true" aria-label="Master sound"><i></i></button></div>
+  <div class="toggle-row"><span>Ambient music</span>
+    <button class="switch" id="musicSwitch" role="switch" aria-checked="false" aria-label="Ambient music"><i></i></button></div>
+  <label class="range-row"><span class="mono">MUSIC VOLUME <b id="musicOut">35</b>%</span>
+    <input type="range" id="musicVol" min="0" max="100" value="35"></label>
+  <div class="toggle-row"><span>Interface sounds</span>
+    <button class="switch" id="sfxSwitch" role="switch" aria-checked="true" aria-label="Interface sounds"><i></i></button></div>
+  <label class="range-row"><span class="mono">UI VOLUME <b id="sfxOut">40</b>%</span>
+    <input type="range" id="sfxVol" min="0" max="100" value="40"></label>
+  <p class="hint">Master off silences everything. Audio is synthesized live in your browser — original, no files, no licensing. Music never starts until you turn it on.</p>
+</section>
+
+<!-- Effects panel -->
+<section class="panel glass" id="fxPanel" role="dialog" aria-label="Effects and settings" aria-hidden="true" inert>
+  <header><h2 class="mono">EFFECTS</h2><button class="panel__x" data-close aria-label="Close effects settings">×</button></header>
+  <label class="range-row"><span class="mono">PARTICLES <b id="fxParticlesOut">100</b>%</span><input type="range" id="fxParticles" min="0" max="100" value="100"></label>
+  <label class="range-row"><span class="mono">GLOW <b id="fxGlowOut">100</b>%</span><input type="range" id="fxGlow" min="0" max="150" value="100"></label>
+  <label class="range-row"><span class="mono">MOTION <b id="fxMotionOut">100</b>%</span><input type="range" id="fxMotion" min="0" max="100" value="100"></label>
+  <div class="toggle-row"><span>Background animation</span><button class="switch" id="fxBg" role="switch" aria-checked="true" aria-label="Background animation"><i></i></button></div>
+  <div class="toggle-row" id="fxCursorRow"><span>Custom cursor</span><button class="switch" id="fxCursor" role="switch" aria-checked="true" aria-label="Custom cursor"><i></i></button></div>
+  <div class="toggle-row"><span>Reduced motion</span><button class="switch" id="fxReduce" role="switch" aria-checked="false" aria-label="Reduced motion"><i></i></button></div>
+  <p class="hint" id="fxReduceNote"></p>
+  <button class="btn btn--ghost reset" id="resetBtn" type="button"><span>RESET TO DEFAULTS</span></button>
+  <p class="hint" id="resetStatus" role="status" aria-live="polite"></p>
+</section>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <div class="hero__bgtext" aria-hidden="true">SOLO</div>
+  <div class="hero__grid"></div>
+
+  <div class="hero__copy">
+    <p class="eyebrow mono" data-reveal><span class="dot"></span> HELLO, WELCOME TO MY DIGITAL WORLD</p>
+    <h1 id="heroTitle" class="hero__title" aria-label="Hello, I'm SOLO">
+      <span class="hero__hello" data-split>HELLO, I'M</span>
+      <span class="hero__solo glitch" data-text="SOLO" data-split-solo>SOLO</span>
+    </h1>
+    <p class="role" aria-live="off"><span class="mono role__label">&gt;_</span>
+      <span id="role" class="role__text grad-text">Developer</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="hero__desc" data-reveal>Exploring the digital world, building creative experiences, and turning ambitious ideas into reality.</p>
+    <div class="hero__cta" data-reveal>
+      <a class="btn btn--primary magnetic" href="#projects" data-sfx="click"><span>EXPLORE MY WORLD</span></a>
+      <a class="btn btn--ghost magnetic" href="#contact" data-sfx="click"><span>LET'S CONNECT</span></a>
+    </div>
+    <ul class="socials" id="heroSocials" aria-label="Social links"></ul>
+  </div>
+
+  <div class="hero__stage" id="stage">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="heroFx" class="hero__fx" aria-hidden="true"></canvas>
+    <div class="portrait" id="portrait">
+      <div class="portrait__rimwrap" aria-hidden="true"><img class="portrait__rim" src="assets/portrait-800.webp" alt="" decoding="async"></div>
+      <img class="portrait__img" id="portraitImg"
+           src="assets/portrait-800.webp"
+           srcset="assets/portrait-480.webp 480w, assets/portrait-800.webp 800w, assets/portrait-1122.webp 1122w"
+           sizes="(max-width: 700px) 80vw, 40vw"
+           width="1122" height="1402" fetchpriority="high" decoding="async"
+           alt="Portrait of SOLO wearing sunglasses, white earphones and a white t-shirt, one hand in a pocket.">
+      <span class="portrait__light" aria-hidden="true"></span>
+      <div class="base" aria-hidden="true">
+        <i class="base__glow"></i><i class="base__smoke s1"></i><i class="base__smoke s2"></i><i class="base__smoke s3"></i>
+        <i class="wave w1"></i><i class="wave w2"></i><i class="wave w3"></i><i class="base__sweep"></i>
+      </div>
+    </div>
+    <div class="hud hud--tl glass mono" aria-hidden="true"><b>STATUS</b><span class="pulse"></span> ONLINE <em>(decorative)</em></div>
+    <div class="hud hud--tr glass mono" aria-hidden="true"><b>LOCAL TIME</b><span id="clock">--:--:--</span></div>
+    <div class="hud hud--bl glass mono" aria-hidden="true"><b>COORD</b><span id="coords">X 0000 · Y 0000</span></div>
+    <div class="hud hud--br glass mono" aria-hidden="true"><b>THEME</b><span id="themeName">ROYAL PURPLE</span></div>
+  </div>
+
+  <a class="scroll-ind mono" href="#about" data-sfx="nav" aria-label="Scroll down"><span>SCROLL</span><i></i></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <span>DEVELOPER</span><span>✦</span><span>DIGITAL CREATOR</span><span>✦</span><span>DESIGNER</span><span>✦</span><span>CREATIVE MIND</span><span>✦</span><span>TECHNOLOGY ENTHUSIAST</span><span>✦</span>
+  <span>DEVELOPER</span><span>✦</span><span>DIGITAL CREATOR</span><span>✦</span><span>DESIGNER</span><span>✦</span><span>CREATIVE MIND</span><span>✦</span><span>TECHNOLOGY ENTHUSIAST</span><span>✦</span>
+</div></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>01 / ABOUT</p>
+    <h2 id="aboutTitle" class="h2" data-split>BEYOND THE ORDINARY.</h2>
+  </div>
+  <div class="about__grid">
+    <figure class="about__visual tilt" data-reveal>
+      <div class="frame">
+        <img src="assets/portrait-800.webp" srcset="assets/portrait-480.webp 480w, assets/portrait-800.webp 800w" sizes="(max-width: 900px) 60vw, 280px" width="1122" height="1402" loading="lazy" decoding="async" alt="SOLO, cropped portrait">
+        <span class="frame__corner tl"></span><span class="frame__corner tr"></span><span class="frame__corner bl"></span><span class="frame__corner br"></span>
+        <span class="frame__scan" aria-hidden="true"></span>
+      </div>
+      <figcaption class="mono">SOLO · DIGITAL CREATOR</figcaption>
+    </figure>
+    <div class="about__copy">
+      <p class="lead" data-reveal>I'm SOLO — a digital creator who treats the web as a canvas. <span class="ph" title="Editable placeholder — edit in index.html">[Edit: add your personal introduction here.]</span></p>
+      <p data-reveal>I care about the space between engineering and art: interfaces that feel alive, motion that has intent, and code that stays clean long after launch. <span class="ph">[Edit: add your story, location, and what drives you.]</span></p>
+      <div class="cards" id="aboutCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills" aria-labelledby="skillsTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>02 / SKILLS</p>
+    <h2 id="skillsTitle" class="h2" data-split>CRAFT &amp; CAPABILITY</h2>
+    <p class="sub" data-reveal>Areas I work in. No invented percentages — add real levels in <code>js/content.js</code> and the glowing meters appear automatically.</p>
+  </div>
+  <div class="skills" id="skillsGrid"></div>
+  <h3 class="h3" data-reveal>Technology Stack</h3>
+  <ul class="stack" id="stackList" data-reveal></ul>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects" aria-labelledby="projTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>03 / FEATURED PROJECTS</p>
+    <h2 id="projTitle" class="h2" data-split>SELECTED WORK</h2>
+    <p class="sub" data-reveal>Placeholder projects — replace them in <code>js/content.js</code> with your real work.</p>
+  </div>
+  <div class="projects" id="projGrid"></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" aria-labelledby="svcTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>04 / SERVICES</p>
+    <h2 id="svcTitle" class="h2" data-split>WHAT I BUILD</h2>
+  </div>
+  <div class="services" id="svcGrid"></div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process" aria-labelledby="procTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>05 / CREATIVE PROCESS</p>
+    <h2 id="procTitle" class="h2" data-split>FROM SPARK TO SIGNAL</h2>
+  </div>
+  <ol class="process" id="procList"></ol>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="section" id="journey" aria-labelledby="jTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>06 / EXPERIENCE &amp; JOURNEY</p>
+    <h2 id="jTitle" class="h2" data-split>THE JOURNEY</h2>
+    <p class="sub" data-reveal>Placeholder timeline — no experience is claimed. Edit in <code>js/content.js</code>.</p>
+  </div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="cTitle">
+  <div class="section__head">
+    <p class="eyebrow mono" data-reveal>07 / CONTACT</p>
+    <h2 id="cTitle" class="h2" data-split>LET'S CONNECT.</h2>
+    <p class="sub" data-reveal>Have an idea? Send a message.</p>
+  </div>
+  <div class="contact__grid">
+    <form id="form" class="form glass" novalidate autocomplete="on" data-reveal>
+      <div class="field"><label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+        <small class="err" id="e-name" role="alert"></small></div>
+      <div class="field"><label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+        <small class="err" id="e-email" role="alert"></small></div>
+      <div class="field"><label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" rows="5" required minlength="10" maxlength="2000"></textarea>
+        <small class="err" id="e-msg" role="alert"></small></div>
+      <!-- Honeypot: hidden from humans, bots fill it. -->
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn--primary magnetic" type="submit" id="sendBtn" data-sfx="click"><span>SEND MESSAGE</span></button>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="contact__side" data-reveal>
+      <div class="glass info"><b class="mono">EMAIL</b><a id="emailLink" href="mailto:hello@example.com">hello@example.com</a><small class="ph">[Edit your email in js/content.js]</small></div>
+      <div class="glass info"><b class="mono">SOCIAL</b><ul class="socials" id="contactSocials" aria-label="Social links"></ul></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <a class="brand" href="#home" data-sfx="nav"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#crown"/></svg><span class="brand__word">SOLO</span></a>
+    <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+  <p class="mono footer__bot">© <span id="year"></span> SOLO — Digital Identity · Built with care.</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top" data-sfx="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<!-- Project modal -->
+<dialog class="modal glass" id="modal" aria-labelledby="mTitle">
+  <button class="panel__x" id="modalX" aria-label="Close project">×</button>
+  <div class="modal__art" id="mArt" aria-hidden="true"></div>
+  <p class="mono eyebrow" id="mKind"></p>
+  <h3 id="mTitle" class="h3"></h3>
+  <p id="mDesc"></p>
+  <ul class="tags" id="mTags"></ul>
+  <ul class="bullets" id="mPoints"></ul>
+  <div class="modal__cta"><a class="btn btn--primary" id="mLink" href="#" target="_blank" rel="noopener noreferrer"><span>VISIT PROJECT</span></a><small class="ph" id="mNote"></small></div>
+</dialog>
+
+<noscript><p style="position:fixed;bottom:0;left:0;right:0;padding:12px;background:#111;color:#fff;text-align:center;z-index:99999">SOLO uses JavaScript for its interactive experience. Please enable it.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
